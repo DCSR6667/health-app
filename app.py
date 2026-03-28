@@ -128,7 +128,8 @@ def main() -> None:
         server_name="0.0.0.0",
         server_port=7860,
         css=APP_CSS,
-        share=False
+        inbrowser=True,
+        show_error=True
     )
 
 
