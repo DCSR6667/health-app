@@ -11,3 +11,8 @@ wheels/
 
 # Secrets - never commit
 .env
+
+# Local dev only - not needed on HuggingFace
+pyproject.toml
+uv.lock
+.python-version
