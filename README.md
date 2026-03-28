@@ -1,22 +1,22 @@
 ---
-title: Health App
-emoji: 🐠
-colorFrom: gray
-colorTo: yellow
+title: Health Agent
+emoji: 📊
+colorFrom: indigo
+colorTo: indigo
 sdk: gradio
 sdk_version: 6.10.0
-python_version: "3.12"
 app_file: app.py
 pinned: false
+python_version: "3.12"
 ---
 
-# Health App
+# Health Agent
 
 An AI-powered research assistant that searches trusted public-health sources (CDC, WHO, NIH, ADA, PubMed) and returns structured, evidence-based answers.
 
 ## Required Secrets
 
-Go to **Settings → Repository secrets** and add:
+Go to the Space's **Settings → Repository secrets** and add:
 
 | Secret | Description |
 |---|---|
