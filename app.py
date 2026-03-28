@@ -2,11 +2,7 @@
 
 from __future__ import annotations
 
-import os
-from dotenv import load_dotenv
-
-# Ensure .env is explicitly loaded before any agents SDK code is initialized
-load_dotenv(override=True)
+# Environment variables are managed by Hugging Face Secrets.
 
 import gradio as gr
 from gradio.themes import Ocean
