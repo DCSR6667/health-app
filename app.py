@@ -81,57 +81,52 @@ async def chat_fn(message: str, history: list) -> str:
         return f"**Error:** {exc}"
 
 
-def main() -> None:
-    # Like/Dislike require flagging_mode="manual" (default env is "never").
-    chatbot = gr.Chatbot(
-        height=520,
-        resizable=True,
-        placeholder=(
-            "Answers cite trusted public-health sources (CDC, WHO, NIH, ADA, journals). "
-            "Ask a question below."
-        ),
-        buttons=["copy", "copy_all"],
-        layout="bubble",
-    )
-    textbox = gr.Textbox(
-        placeholder="Ask about community water fluoridation, safety, or evidence…",
-        lines=3,
-        max_lines=14,
-        show_label=False,
-        submit_btn="Send",
-        stop_btn=True,
-    )
+# Define the demo at the global level for Hugging Face compatibility
+chatbot = gr.Chatbot(
+    height=520,
+    resizable=True,
+    placeholder=(
+        "Answers cite trusted public-health sources (CDC, WHO, NIH, ADA, journals). "
+        "Ask a question below."
+    ),
+    buttons=["copy", "copy_all"],
+    layout="bubble",
+)
+textbox = gr.Textbox(
+    placeholder="Ask about community water fluoridation, safety, or evidence…",
+    lines=3,
+    max_lines=14,
+    show_label=False,
+    submit_btn="Send",
+    stop_btn=True,
+)
 
-    demo = gr.ChatInterface(
-        fn=chat_fn,
-        chatbot=chatbot,
-        textbox=textbox,
-        title="Dental & fluoride research assistant",
+demo = gr.ChatInterface(
+    fn=chat_fn,
+    chatbot=chatbot,
+    textbox=textbox,
+    title="Dental & fluoride research assistant",
+    examples=[
+        "What is community water fluoridation and why is it used?",
+        "What does CDC guidance say about fluoride levels in drinking water?",
+        "What does the evidence say about fluoride safety for children?",
+    ],
+    example_labels=[
+        "Basics",
+        "CDC guidance",
+        "Children & safety",
+    ],
+    fill_width=True,
+    submit_btn="Send",
+    stop_btn=True,
+    flagging_mode="manual",
+    autofocus=True,
+)
 
-        examples=[
-            "What is community water fluoridation and why is it used?",
-            "What does CDC guidance say about fluoride levels in drinking water?",
-            "What does the evidence say about fluoride safety for children?",
-        ],
-        example_labels=[
-            "Basics",
-            "CDC guidance",
-            "Children & safety",
-        ],
-        fill_width=True,
-        submit_btn="Send",
-        stop_btn=True,
-        flagging_mode="manual",
-        autofocus=True,
-    )
+if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
         server_port=7860,
         css=APP_CSS,
-        inbrowser=True,
         show_error=True
     )
-
-
-if __name__ == "__main__":
-    main()
